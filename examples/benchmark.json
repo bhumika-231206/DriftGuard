@@ -1,0 +1,37 @@
+{
+  "stable": {
+    "runs": 10,
+    "distribution_alert": 0,
+    "missingness_alert": 0,
+    "performance_alert": 0,
+    "performance_comparable": 10
+  },
+  "covariate_shift": {
+    "runs": 10,
+    "distribution_alert": 10,
+    "missingness_alert": 0,
+    "performance_alert": 0,
+    "performance_comparable": 10
+  },
+  "concept_shift": {
+    "runs": 10,
+    "distribution_alert": 0,
+    "missingness_alert": 0,
+    "performance_alert": 10,
+    "performance_comparable": 10
+  },
+  "missingness": {
+    "runs": 10,
+    "distribution_alert": 0,
+    "missingness_alert": 10,
+    "performance_alert": 0,
+    "performance_comparable": 10
+  },
+  "delayed_labels": {
+    "runs": 10,
+    "distribution_alert": 0,
+    "missingness_alert": 0,
+    "performance_alert": 0,
+    "performance_comparable": 0
+  }
+}
