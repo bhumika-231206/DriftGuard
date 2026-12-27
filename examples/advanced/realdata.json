@@ -1,0 +1,1749 @@
+[
+  {
+    "dataset": "breast_cancer",
+    "total": 569,
+    "train": 284,
+    "reference": 142,
+    "current": 143,
+    "seed": 42,
+    "features": [
+      "feature_0",
+      "feature_1",
+      "feature_2"
+    ],
+    "cases": [
+      {
+        "schema_version": 2,
+        "model_id": "breast_cancer",
+        "batch_id": "stable",
+        "status": "clear",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_0",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 14.08943662,
+            "current_mean": 14.23020979,
+            "ks": 0.06791096,
+            "p": 0.87657687,
+            "q": 0.99530517,
+            "psi": 0.13007267,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_1",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 19.34323944,
+            "current_mean": 18.9858042,
+            "ks": 0.08682163,
+            "p": 0.62659972,
+            "q": 0.99530517,
+            "psi": 0.07627786,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_2",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 91.82014085,
+            "current_mean": 92.60048951,
+            "ks": 0.04717817,
+            "p": 0.99530517,
+            "q": 0.99530517,
+            "psi": 0.05007705,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.62891193,
+            "current_mean": 0.61254733,
+            "ks": 0.05781542,
+            "p": 0.96055225,
+            "q": 0.99530517,
+            "psi": 0.05084811,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 142,
+        "current_rows": 143,
+        "performance": {
+          "reference": {
+            "n": 142,
+            "coverage": 1.0,
+            "auc": 0.97858809,
+            "accuracy": 0.96478873,
+            "f1": 0.97206704,
+            "brier": 0.03234782,
+            "log_loss": 0.15456081,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 143,
+            "coverage": 1.0,
+            "auc": 0.99958071,
+            "accuracy": 0.98601399,
+            "f1": 0.98876404,
+            "brier": 0.01252522,
+            "log_loss": 0.0480252,
+            "status": "evaluated"
+          },
+          "comparable": true,
+          "auc_drop": -0.02099263,
+          "brier_increase": -0.0198226,
+          "degradation": false
+        },
+        "alerts": [],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "estimated",
+          "auc_drop": {
+            "lower": -0.06491414,
+            "upper": 4.95e-06
+          },
+          "brier_increase": {
+            "lower": -0.05063855,
+            "upper": 0.00109206
+          }
+        },
+        "triage": {
+          "findings": [],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 69,
+              "current_n": 72,
+              "share_delta": 0.01758101,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.99822538,
+                "brier": 0.0240016,
+                "selection_rate": 0.29166667,
+                "tpr": 0.91304348,
+                "fpr": 0.0
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 73,
+              "current_n": 71,
+              "share_delta": -0.01758101,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": null,
+                "brier": 0.00088719,
+                "selection_rate": 0.94366197,
+                "tpr": null,
+                "fpr": null
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": 0.65199531,
+            "tpr": null,
+            "fpr": null,
+            "auc": null,
+            "brier": 0.02311442
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        },
+        "model_comparison": {
+          "status": "evaluated",
+          "reference_n": 142,
+          "current_n": 143,
+          "reference_total": 142,
+          "current_total": 143,
+          "models": [
+            {
+              "model": "logistic",
+              "reference": {
+                "n": 142,
+                "coverage": 1.0,
+                "auc": 0.97858809,
+                "accuracy": 0.96478873,
+                "f1": 0.97206704,
+                "brier": 0.03234782,
+                "log_loss": 0.15456081,
+                "status": "evaluated"
+              },
+              "current": {
+                "n": 143,
+                "coverage": 1.0,
+                "auc": 0.99958071,
+                "accuracy": 0.98601399,
+                "f1": 0.98876404,
+                "brier": 0.01252522,
+                "log_loss": 0.0480252,
+                "status": "evaluated"
+              },
+              "auc_drop": -0.02099263,
+              "status": "clear"
+            },
+            {
+              "model": "random_forest",
+              "reference": {
+                "n": 142,
+                "coverage": 1.0,
+                "auc": 0.97286411,
+                "accuracy": 0.92957746,
+                "f1": 0.94444444,
+                "brier": 0.04715634,
+                "log_loss": 0.38751538,
+                "status": "evaluated"
+              },
+              "current": {
+                "n": 143,
+                "coverage": 1.0,
+                "auc": 0.99538784,
+                "accuracy": 0.95804196,
+                "f1": 0.96666667,
+                "brier": 0.02927972,
+                "log_loss": 0.10155059,
+                "status": "evaluated"
+              },
+              "auc_drop": -0.02252373,
+              "status": "clear"
+            }
+          ],
+          "scope": "same complete-case cohorts; no superiority inference"
+        }
+      },
+      {
+        "schema_version": 2,
+        "model_id": "breast_cancer",
+        "batch_id": "input_shift",
+        "status": "alert",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_0",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 14.08943662,
+            "current_mean": 21.03019058,
+            "ks": 0.75371811,
+            "p": 0.0,
+            "q": 0.0,
+            "psi": 3.31607705,
+            "drift": "alert"
+          },
+          {
+            "feature": "feature_1",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 19.34323944,
+            "current_mean": 18.9858042,
+            "ks": 0.08682163,
+            "p": 0.62659972,
+            "q": 0.83546629,
+            "psi": 0.07627786,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_2",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 91.82014085,
+            "current_mean": 92.60048951,
+            "ks": 0.04717817,
+            "p": 0.99530517,
+            "q": 0.99530517,
+            "psi": 0.05007705,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.62891193,
+            "current_mean": 0.57773393,
+            "ks": 0.10125086,
+            "p": 0.43213191,
+            "q": 0.83546629,
+            "psi": 0.1018863,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 142,
+        "current_rows": 143,
+        "performance": {
+          "reference": {
+            "n": 142,
+            "coverage": 1.0,
+            "auc": 0.97858809,
+            "accuracy": 0.96478873,
+            "f1": 0.97206704,
+            "brier": 0.03234782,
+            "log_loss": 0.15456081,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 143,
+            "coverage": 1.0,
+            "auc": 0.99958071,
+            "accuracy": 0.96503497,
+            "f1": 0.97142857,
+            "brier": 0.02825492,
+            "log_loss": 0.09228535,
+            "status": "evaluated"
+          },
+          "comparable": true,
+          "auc_drop": -0.02099263,
+          "brier_increase": -0.0040929,
+          "degradation": false
+        },
+        "alerts": [
+          {
+            "type": "distribution",
+            "subject": "feature_0"
+          }
+        ],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "estimated",
+          "auc_drop": {
+            "lower": -0.06491414,
+            "upper": 4.95e-06
+          },
+          "brier_increase": {
+            "lower": -0.03566584,
+            "upper": 0.02309366
+          }
+        },
+        "triage": {
+          "findings": [
+            {
+              "signal": "feature_shift",
+              "subject": "feature_0",
+              "severity": 0.75371811,
+              "evidence": "KS effect and adjusted p-value exceed policy criteria",
+              "next_step": "Check collection changes, population mix and feature transformations."
+            }
+          ],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 69,
+              "current_n": 143,
+              "share_delta": 0.51408451,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.99958071,
+                "brier": 0.02825492,
+                "selection_rate": 0.59440559,
+                "tpr": 0.94444444,
+                "fpr": 0.0
+              },
+              "drift_features": [
+                "feature_0",
+                "feature_1",
+                "feature_2",
+                "p"
+              ],
+              "status": "evaluated"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 73,
+              "current_n": null,
+              "status": "suppressed"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": null,
+            "tpr": null,
+            "fpr": null,
+            "auc": null,
+            "brier": null
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        }
+      },
+      {
+        "schema_version": 2,
+        "model_id": "breast_cancer",
+        "batch_id": "label_flip",
+        "status": "alert",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_0",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 14.08943662,
+            "current_mean": 14.23020979,
+            "ks": 0.06791096,
+            "p": 0.87657687,
+            "q": 0.99530517,
+            "psi": 0.13007267,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_1",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 19.34323944,
+            "current_mean": 18.9858042,
+            "ks": 0.08682163,
+            "p": 0.62659972,
+            "q": 0.99530517,
+            "psi": 0.07627786,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_2",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 91.82014085,
+            "current_mean": 92.60048951,
+            "ks": 0.04717817,
+            "p": 0.99530517,
+            "q": 0.99530517,
+            "psi": 0.05007705,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.62891193,
+            "current_mean": 0.61254733,
+            "ks": 0.05781542,
+            "p": 0.96055225,
+            "q": 0.99530517,
+            "psi": 0.05084811,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 142,
+        "current_rows": 143,
+        "performance": {
+          "reference": {
+            "n": 142,
+            "coverage": 1.0,
+            "auc": 0.97858809,
+            "accuracy": 0.96478873,
+            "f1": 0.97206704,
+            "brier": 0.03234782,
+            "log_loss": 0.15456081,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 143,
+            "coverage": 1.0,
+            "auc": 0.00041929,
+            "accuracy": 0.01398601,
+            "f1": 0.0,
+            "brier": 0.9391464,
+            "log_loss": 7.63985741,
+            "status": "evaluated"
+          },
+          "comparable": true,
+          "auc_drop": 0.9781688,
+          "brier_increase": 0.90679858,
+          "degradation": true
+        },
+        "alerts": [
+          {
+            "type": "performance",
+            "subject": "labeled outcomes"
+          }
+        ],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "estimated",
+          "auc_drop": {
+            "lower": 0.93467705,
+            "upper": 0.9993746
+          },
+          "brier_increase": {
+            "lower": 0.86568222,
+            "upper": 0.93777248
+          }
+        },
+        "triage": {
+          "findings": [
+            {
+              "signal": "performance_degradation",
+              "subject": "outcomes",
+              "severity": 0.9781688,
+              "evidence": "Observed labeled metric degradation",
+              "next_step": "Audit label definitions, subgroup metrics and calibration; investigate conditional shift."
+            }
+          ],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 69,
+              "current_n": 72,
+              "share_delta": 0.01758101,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.00177462,
+                "brier": 0.89885686,
+                "selection_rate": 0.29166667,
+                "tpr": 0.0,
+                "fpr": 0.91304348
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 73,
+              "current_n": 71,
+              "share_delta": -0.01758101,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": null,
+                "brier": 0.98000339,
+                "selection_rate": 0.94366197,
+                "tpr": null,
+                "fpr": null
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": 0.65199531,
+            "tpr": null,
+            "fpr": null,
+            "auc": null,
+            "brier": 0.08114653
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        }
+      },
+      {
+        "schema_version": 2,
+        "model_id": "breast_cancer",
+        "batch_id": "delayed_labels",
+        "status": "limited",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_0",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 14.08943662,
+            "current_mean": 14.23020979,
+            "ks": 0.06791096,
+            "p": 0.87657687,
+            "q": 0.99530517,
+            "psi": 0.13007267,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_1",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 19.34323944,
+            "current_mean": 18.9858042,
+            "ks": 0.08682163,
+            "p": 0.62659972,
+            "q": 0.99530517,
+            "psi": 0.07627786,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_2",
+            "kind": "feature",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 91.82014085,
+            "current_mean": 92.60048951,
+            "ks": 0.04717817,
+            "p": 0.99530517,
+            "q": 0.99530517,
+            "psi": 0.05007705,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 142,
+            "current_n": 143,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.62891193,
+            "current_mean": 0.61254733,
+            "ks": 0.05781542,
+            "p": 0.96055225,
+            "q": 0.99530517,
+            "psi": 0.05084811,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 142,
+        "current_rows": 143,
+        "performance": {
+          "reference": {
+            "n": 142,
+            "coverage": 1.0,
+            "auc": 0.97858809,
+            "accuracy": 0.96478873,
+            "f1": 0.97206704,
+            "brier": 0.03234782,
+            "log_loss": 0.15456081,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 71,
+            "coverage": 0.4965035,
+            "auc": 1.0,
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "brier": 0.00803373,
+            "log_loss": 0.0356196,
+            "status": "limited"
+          },
+          "comparable": false,
+          "auc_drop": null,
+          "brier_increase": null,
+          "degradation": null
+        },
+        "alerts": [],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "insufficient",
+          "auc_drop": null,
+          "brier_increase": null
+        },
+        "triage": {
+          "findings": [
+            {
+              "signal": "label_coverage",
+              "subject": "outcomes",
+              "severity": null,
+              "evidence": "Comparable labeled evaluation unavailable",
+              "next_step": "Wait for outcomes; check label sampling and class coverage."
+            }
+          ],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 69,
+              "current_n": 72,
+              "share_delta": 0.01758101,
+              "coverage": 0.47222222,
+              "metrics": null,
+              "drift_features": [],
+              "status": "limited"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 73,
+              "current_n": 71,
+              "share_delta": -0.01758101,
+              "coverage": 0.52112676,
+              "metrics": null,
+              "drift_features": [],
+              "status": "limited"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": null,
+            "tpr": null,
+            "fpr": null,
+            "auc": null,
+            "brier": null
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        }
+      }
+    ],
+    "model_comparison": {
+      "status": "evaluated",
+      "reference_n": 142,
+      "current_n": 143,
+      "reference_total": 142,
+      "current_total": 143,
+      "models": [
+        {
+          "model": "logistic",
+          "reference": {
+            "n": 142,
+            "coverage": 1.0,
+            "auc": 0.97858809,
+            "accuracy": 0.96478873,
+            "f1": 0.97206704,
+            "brier": 0.03234782,
+            "log_loss": 0.15456081,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 143,
+            "coverage": 1.0,
+            "auc": 0.99958071,
+            "accuracy": 0.98601399,
+            "f1": 0.98876404,
+            "brier": 0.01252522,
+            "log_loss": 0.0480252,
+            "status": "evaluated"
+          },
+          "auc_drop": -0.02099263,
+          "status": "clear"
+        },
+        {
+          "model": "random_forest",
+          "reference": {
+            "n": 142,
+            "coverage": 1.0,
+            "auc": 0.97286411,
+            "accuracy": 0.92957746,
+            "f1": 0.94444444,
+            "brier": 0.04715634,
+            "log_loss": 0.38751538,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 143,
+            "coverage": 1.0,
+            "auc": 0.99538784,
+            "accuracy": 0.95804196,
+            "f1": 0.96666667,
+            "brier": 0.02927972,
+            "log_loss": 0.10155059,
+            "status": "evaluated"
+          },
+          "auc_drop": -0.02252373,
+          "status": "clear"
+        }
+      ],
+      "scope": "same complete-case cohorts; no superiority inference"
+    }
+  },
+  {
+    "dataset": "digits",
+    "total": 1797,
+    "train": 898,
+    "reference": 449,
+    "current": 450,
+    "seed": 42,
+    "features": [
+      "feature_10",
+      "feature_20",
+      "feature_42"
+    ],
+    "cases": [
+      {
+        "schema_version": 2,
+        "model_id": "digits",
+        "batch_id": "stable",
+        "status": "clear",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_10",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 10.31403118,
+            "current_mean": 10.4,
+            "ks": 0.02569166,
+            "p": 0.99759786,
+            "q": 0.99759786,
+            "psi": 0.01987863,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_20",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 7.23608018,
+            "current_mean": 6.69555556,
+            "ks": 0.05860926,
+            "p": 0.40660309,
+            "q": 0.99759786,
+            "psi": 0.02173549,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_42",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 6.92650334,
+            "current_mean": 6.50222222,
+            "ks": 0.05022024,
+            "p": 0.60348038,
+            "q": 0.99759786,
+            "psi": 0.03218648,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.50626332,
+            "current_mean": 0.51511322,
+            "ks": 0.04424647,
+            "p": 0.75329192,
+            "q": 0.99759786,
+            "psi": 0.03852835,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 449,
+        "current_rows": 450,
+        "performance": {
+          "reference": {
+            "n": 449,
+            "coverage": 1.0,
+            "auc": 0.95265873,
+            "accuracy": 0.88864143,
+            "f1": 0.88888889,
+            "brier": 0.08098476,
+            "log_loss": 0.28200674,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 450,
+            "coverage": 1.0,
+            "auc": 0.95865597,
+            "accuracy": 0.88444444,
+            "f1": 0.88695652,
+            "brier": 0.07941311,
+            "log_loss": 0.26401313,
+            "status": "evaluated"
+          },
+          "comparable": true,
+          "auc_drop": -0.00599724,
+          "brier_increase": -0.00157165,
+          "degradation": false
+        },
+        "alerts": [],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "estimated",
+          "auc_drop": {
+            "lower": -0.03062878,
+            "upper": 0.01515879
+          },
+          "brier_increase": {
+            "lower": -0.02745269,
+            "upper": 0.01619701
+          }
+        },
+        "triage": {
+          "findings": [],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 211,
+              "current_n": 212,
+              "share_delta": 0.00117793,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.95802139,
+                "brier": 0.08326144,
+                "selection_rate": 0.55660377,
+                "tpr": 0.90909091,
+                "fpr": 0.17647059
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 238,
+              "current_n": 238,
+              "share_delta": -0.00117793,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.96045557,
+                "brier": 0.07598518,
+                "selection_rate": 0.49579832,
+                "tpr": 0.9122807,
+                "fpr": 0.11290323
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": 0.06080545,
+            "tpr": 0.00318979,
+            "fpr": 0.06356736,
+            "auc": 0.00243418,
+            "brier": 0.00727626
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        },
+        "model_comparison": {
+          "status": "evaluated",
+          "reference_n": 449,
+          "current_n": 450,
+          "reference_total": 449,
+          "current_total": 450,
+          "models": [
+            {
+              "model": "logistic",
+              "reference": {
+                "n": 449,
+                "coverage": 1.0,
+                "auc": 0.95265873,
+                "accuracy": 0.88864143,
+                "f1": 0.88888889,
+                "brier": 0.08098476,
+                "log_loss": 0.28200674,
+                "status": "evaluated"
+              },
+              "current": {
+                "n": 450,
+                "coverage": 1.0,
+                "auc": 0.95865597,
+                "accuracy": 0.88444444,
+                "f1": 0.88695652,
+                "brier": 0.07941311,
+                "log_loss": 0.26401313,
+                "status": "evaluated"
+              },
+              "auc_drop": -0.00599724,
+              "status": "clear"
+            },
+            {
+              "model": "random_forest",
+              "reference": {
+                "n": 449,
+                "coverage": 1.0,
+                "auc": 0.99771825,
+                "accuracy": 0.97772829,
+                "f1": 0.97787611,
+                "brier": 0.04014878,
+                "log_loss": 0.18844298,
+                "status": "evaluated"
+              },
+              "current": {
+                "n": 450,
+                "coverage": 1.0,
+                "auc": 0.99676043,
+                "accuracy": 0.98222222,
+                "f1": 0.98237885,
+                "brier": 0.042466,
+                "log_loss": 0.1885641,
+                "status": "evaluated"
+              },
+              "auc_drop": 0.00095782,
+              "status": "clear"
+            }
+          ],
+          "scope": "same complete-case cohorts; no superiority inference"
+        }
+      },
+      {
+        "schema_version": 2,
+        "model_id": "digits",
+        "batch_id": "input_shift",
+        "status": "alert",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_10",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 10.31403118,
+            "current_mean": 21.17546262,
+            "ks": 0.78222222,
+            "p": 0.0,
+            "q": 0.0,
+            "psi": 2.56984543,
+            "drift": "alert"
+          },
+          {
+            "feature": "feature_20",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 7.23608018,
+            "current_mean": 6.69555556,
+            "ks": 0.05860926,
+            "p": 0.40660309,
+            "q": 0.54213746,
+            "psi": 0.02173549,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_42",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 6.92650334,
+            "current_mean": 6.50222222,
+            "ks": 0.05022024,
+            "p": 0.60348038,
+            "q": 0.60348038,
+            "psi": 0.03218648,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.50626332,
+            "current_mean": 0.57097033,
+            "ks": 0.10175204,
+            "p": 0.01759589,
+            "q": 0.03519178,
+            "psi": 0.05338103,
+            "drift": "alert"
+          }
+        ],
+        "reference_rows": 449,
+        "current_rows": 450,
+        "performance": {
+          "reference": {
+            "n": 449,
+            "coverage": 1.0,
+            "auc": 0.95265873,
+            "accuracy": 0.88864143,
+            "f1": 0.88888889,
+            "brier": 0.08098476,
+            "log_loss": 0.28200674,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 450,
+            "coverage": 1.0,
+            "auc": 0.95865597,
+            "accuracy": 0.86666667,
+            "f1": 0.87447699,
+            "brier": 0.09245729,
+            "log_loss": 0.29807721,
+            "status": "evaluated"
+          },
+          "comparable": true,
+          "auc_drop": -0.00599724,
+          "brier_increase": 0.01147253,
+          "degradation": false
+        },
+        "alerts": [
+          {
+            "type": "distribution",
+            "subject": "feature_10"
+          },
+          {
+            "type": "distribution",
+            "subject": "p"
+          }
+        ],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "estimated",
+          "auc_drop": {
+            "lower": -0.03062878,
+            "upper": 0.01515879
+          },
+          "brier_increase": {
+            "lower": -0.01270913,
+            "upper": 0.03201829
+          }
+        },
+        "triage": {
+          "findings": [
+            {
+              "signal": "prediction_shift",
+              "subject": "p",
+              "severity": 0.10175204,
+              "evidence": "KS effect and adjusted p-value exceed policy criteria",
+              "next_step": "Check collection changes, population mix and feature transformations."
+            },
+            {
+              "signal": "feature_shift",
+              "subject": "feature_10",
+              "severity": 0.78222222,
+              "evidence": "KS effect and adjusted p-value exceed policy criteria",
+              "next_step": "Check collection changes, population mix and feature transformations."
+            }
+          ],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 211,
+              "current_n": 399,
+              "share_delta": 0.41673348,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.95316539,
+                "brier": 0.0947014,
+                "selection_rate": 0.60902256,
+                "tpr": 0.93119266,
+                "fpr": 0.22099448
+              },
+              "drift_features": [
+                "feature_10",
+                "feature_20"
+              ],
+              "status": "evaluated"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 238,
+              "current_n": 51,
+              "share_delta": -0.41673348,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": null,
+                "brier": 0.07490048,
+                "selection_rate": 0.21568627,
+                "tpr": null,
+                "fpr": null
+              },
+              "drift_features": [
+                "feature_10",
+                "feature_20",
+                "p"
+              ],
+              "status": "evaluated"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": 0.39333628,
+            "tpr": null,
+            "fpr": null,
+            "auc": null,
+            "brier": 0.01980092
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        }
+      },
+      {
+        "schema_version": 2,
+        "model_id": "digits",
+        "batch_id": "label_flip",
+        "status": "alert",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_10",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 10.31403118,
+            "current_mean": 10.4,
+            "ks": 0.02569166,
+            "p": 0.99759786,
+            "q": 0.99759786,
+            "psi": 0.01987863,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_20",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 7.23608018,
+            "current_mean": 6.69555556,
+            "ks": 0.05860926,
+            "p": 0.40660309,
+            "q": 0.99759786,
+            "psi": 0.02173549,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_42",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 6.92650334,
+            "current_mean": 6.50222222,
+            "ks": 0.05022024,
+            "p": 0.60348038,
+            "q": 0.99759786,
+            "psi": 0.03218648,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.50626332,
+            "current_mean": 0.51511322,
+            "ks": 0.04424647,
+            "p": 0.75329192,
+            "q": 0.99759786,
+            "psi": 0.03852835,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 449,
+        "current_rows": 450,
+        "performance": {
+          "reference": {
+            "n": 449,
+            "coverage": 1.0,
+            "auc": 0.95265873,
+            "accuracy": 0.88864143,
+            "f1": 0.88888889,
+            "brier": 0.08098476,
+            "log_loss": 0.28200674,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 450,
+            "coverage": 1.0,
+            "auc": 0.04134403,
+            "accuracy": 0.11555556,
+            "f1": 0.13852814,
+            "brier": 0.76936252,
+            "log_loss": 3.40223676,
+            "status": "evaluated"
+          },
+          "comparable": true,
+          "auc_drop": 0.9113147,
+          "brier_increase": 0.68837776,
+          "degradation": true
+        },
+        "alerts": [
+          {
+            "type": "performance",
+            "subject": "labeled outcomes"
+          }
+        ],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "estimated",
+          "auc_drop": {
+            "lower": 0.88564338,
+            "upper": 0.9352206
+          },
+          "brier_increase": {
+            "lower": 0.65789618,
+            "upper": 0.72384553
+          }
+        },
+        "triage": {
+          "findings": [
+            {
+              "signal": "performance_degradation",
+              "subject": "outcomes",
+              "severity": 0.9113147,
+              "evidence": "Observed labeled metric degradation",
+              "next_step": "Audit label definitions, subgroup metrics and calibration; investigate conditional shift."
+            }
+          ],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 211,
+              "current_n": 212,
+              "share_delta": 0.00117793,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.04197861,
+                "brier": 0.77052001,
+                "selection_rate": 0.55660377,
+                "tpr": 0.17647059,
+                "fpr": 0.90909091
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 238,
+              "current_n": 238,
+              "share_delta": -0.00117793,
+              "coverage": 1.0,
+              "metrics": {
+                "auc": 0.03954443,
+                "brier": 0.76833148,
+                "selection_rate": 0.49579832,
+                "tpr": 0.11290323,
+                "fpr": 0.9122807
+              },
+              "drift_features": [],
+              "status": "evaluated"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": 0.06080545,
+            "tpr": 0.06356736,
+            "fpr": 0.00318979,
+            "auc": 0.00243418,
+            "brier": 0.00218853
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        }
+      },
+      {
+        "schema_version": 2,
+        "model_id": "digits",
+        "batch_id": "delayed_labels",
+        "status": "limited",
+        "policy": {
+          "alpha": 0.05,
+          "min_samples": 50,
+          "min_ks": 0.1,
+          "max_missing_delta": 0.05,
+          "max_auc_drop": 0.05,
+          "max_brier_increase": 0.03,
+          "min_label_coverage": 0.8,
+          "threshold": 0.5
+        },
+        "distributions": [
+          {
+            "feature": "feature_10",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 10.31403118,
+            "current_mean": 10.4,
+            "ks": 0.02569166,
+            "p": 0.99759786,
+            "q": 0.99759786,
+            "psi": 0.01987863,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_20",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 7.23608018,
+            "current_mean": 6.69555556,
+            "ks": 0.05860926,
+            "p": 0.40660309,
+            "q": 0.99759786,
+            "psi": 0.02173549,
+            "drift": "clear"
+          },
+          {
+            "feature": "feature_42",
+            "kind": "feature",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 6.92650334,
+            "current_mean": 6.50222222,
+            "ks": 0.05022024,
+            "p": 0.60348038,
+            "q": 0.99759786,
+            "psi": 0.03218648,
+            "drift": "clear"
+          },
+          {
+            "feature": "p",
+            "kind": "prediction",
+            "reference_n": 449,
+            "current_n": 450,
+            "reference_missing": 0.0,
+            "current_missing": 0.0,
+            "missing_delta": 0.0,
+            "missing_alert": false,
+            "reference_mean": 0.50626332,
+            "current_mean": 0.51511322,
+            "ks": 0.04424647,
+            "p": 0.75329192,
+            "q": 0.99759786,
+            "psi": 0.03852835,
+            "drift": "clear"
+          }
+        ],
+        "reference_rows": 449,
+        "current_rows": 450,
+        "performance": {
+          "reference": {
+            "n": 449,
+            "coverage": 1.0,
+            "auc": 0.95265873,
+            "accuracy": 0.88864143,
+            "f1": 0.88888889,
+            "brier": 0.08098476,
+            "log_loss": 0.28200674,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 225,
+            "coverage": 0.5,
+            "auc": 0.96155099,
+            "accuracy": 0.89777778,
+            "f1": 0.88205128,
+            "brier": 0.07926041,
+            "log_loss": 0.25754425,
+            "status": "limited"
+          },
+          "comparable": false,
+          "auc_drop": null,
+          "brier_increase": null,
+          "degradation": null
+        },
+        "alerts": [],
+        "uncertainty": {
+          "method": "independent class-stratified percentile bootstrap",
+          "confidence": 0.95,
+          "draws": 200,
+          "seed": 42,
+          "status": "insufficient",
+          "auc_drop": null,
+          "brier_increase": null
+        },
+        "triage": {
+          "findings": [
+            {
+              "signal": "label_coverage",
+              "subject": "outcomes",
+              "severity": null,
+              "evidence": "Comparable labeled evaluation unavailable",
+              "next_step": "Wait for outcomes; check label sampling and class coverage."
+            }
+          ],
+          "scope": "rule-based triage, not causal attribution"
+        },
+        "subgroups": {
+          "groups": [
+            {
+              "group": "above_train_median",
+              "reference_n": 211,
+              "current_n": 212,
+              "share_delta": 0.00117793,
+              "coverage": 0.49528302,
+              "metrics": null,
+              "drift_features": [],
+              "status": "limited"
+            },
+            {
+              "group": "at_or_below_train_median",
+              "reference_n": 238,
+              "current_n": 238,
+              "share_delta": -0.00117793,
+              "coverage": 0.50420168,
+              "metrics": null,
+              "drift_features": [],
+              "status": "limited"
+            }
+          ],
+          "current_max_minus_min": {
+            "selection_rate": null,
+            "tpr": null,
+            "fpr": null,
+            "auc": null,
+            "brier": null
+          },
+          "min_group": 30,
+          "scope": "descriptive; not a fairness certification; within-group BH only"
+        }
+      }
+    ],
+    "model_comparison": {
+      "status": "evaluated",
+      "reference_n": 449,
+      "current_n": 450,
+      "reference_total": 449,
+      "current_total": 450,
+      "models": [
+        {
+          "model": "logistic",
+          "reference": {
+            "n": 449,
+            "coverage": 1.0,
+            "auc": 0.95265873,
+            "accuracy": 0.88864143,
+            "f1": 0.88888889,
+            "brier": 0.08098476,
+            "log_loss": 0.28200674,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 450,
+            "coverage": 1.0,
+            "auc": 0.95865597,
+            "accuracy": 0.88444444,
+            "f1": 0.88695652,
+            "brier": 0.07941311,
+            "log_loss": 0.26401313,
+            "status": "evaluated"
+          },
+          "auc_drop": -0.00599724,
+          "status": "clear"
+        },
+        {
+          "model": "random_forest",
+          "reference": {
+            "n": 449,
+            "coverage": 1.0,
+            "auc": 0.99771825,
+            "accuracy": 0.97772829,
+            "f1": 0.97787611,
+            "brier": 0.04014878,
+            "log_loss": 0.18844298,
+            "status": "evaluated"
+          },
+          "current": {
+            "n": 450,
+            "coverage": 1.0,
+            "auc": 0.99676043,
+            "accuracy": 0.98222222,
+            "f1": 0.98237885,
+            "brier": 0.042466,
+            "log_loss": 0.1885641,
+            "status": "evaluated"
+          },
+          "auc_drop": 0.00095782,
+          "status": "clear"
+        }
+      ],
+      "scope": "same complete-case cohorts; no superiority inference"
+    }
+  }
+]

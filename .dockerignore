@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!driftguard/
+!driftguard/*.py

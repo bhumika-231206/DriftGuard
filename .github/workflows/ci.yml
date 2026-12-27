@@ -23,3 +23,23 @@ jobs:
         run: |
           python -c 'import json; from pathlib import Path; assert json.loads(Path("examples/benchmark.json").read_text()) == json.loads(Path("runtime/reproduction/benchmark.json").read_text())'
       - run: python tests/browser_smoke.py
+      - run: python -m driftguard advanced --out runtime/advanced
+      - run: python tests/reproduce_advanced.py
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+      - run: docker build -t driftguard:ci .
+      - name: Smoke test non-root container
+        run: |
+          docker run -d --name driftguard -p 127.0.0.1:8000:8000 driftguard:ci
+          trap 'docker logs driftguard; docker rm -f driftguard' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/health; then
+              test "$(docker exec driftguard id -u)" = 10001
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

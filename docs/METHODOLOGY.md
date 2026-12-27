@@ -50,7 +50,7 @@ demonstrate inference-time imputation or training under missing features.
 
 Numeric features and binary probabilities only. Independent batches are
 assumed; overlapping/autocorrelated rows require a different calibration.
-No fairness analysis, categorical drift, multiple-model baseline registry,
+See [advanced protocol](ADVANCED.md) for v0.2 descriptive subgroup auditing and model comparison. No categorical drift, multiple-model baseline registry,
 causal attribution, live streaming, or automated retraining. Policies must
 be calibrated on representative historical data before operational use.
 The benchmark is a synthetic sanity check, not a real-world detection-rate
