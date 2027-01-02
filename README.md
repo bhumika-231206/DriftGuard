@@ -119,10 +119,14 @@ for assumptions and limits.
 
 CI runs unit tests, regenerates and compares both synthetic and real-data evidence,
 builds and smoke-tests a non-root Docker container, and checks both dashboards in headless Chrome on pushes, pull requests, manual dispatch and
-weekly schedules. Dependabot checks dependencies monthly. No automatic
+weekly schedules. CI and release jobs are guarded to run only while this repository
+is public (to avoid using private-repository hosted runner minutes). Superseded CI
+runs are cancelled; releases are serialized and never cancelled mid-publication.
+Dependabot checks dependencies monthly. No automatic
 merges, retraining, or publication of local monitoring reports. A manually triggered versioned release
 workflow verifies the package version, tests, real-data reproduction, dashboard
 and container before publishing a source release; no container registry is used.
+See [independent maintenance](docs/MAINTENANCE.md) for troubleshooting and local checks.
 
 ## Scope
 
